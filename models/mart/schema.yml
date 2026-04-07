@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: mart_trade_summary
+    description: >
+      Daily trade volume and value summary by security — the primary
+      business-facing table for reinsurance and asset management operations reporting.
+    columns:
+      - name: trade_date
+        description: Date of trading activity
+        tests:
+          - not_null
+      - name: security_id
+        description: Security identifier
+        tests:
+          - not_null
+      - name: trade_count
+        description: Total number of trades executed for this security on this date
+        tests:
+          - not_null
+      - name: total_notional_gbp
+        description: Sum of GBP-normalised notional values for all trades
+        tests:
+          - not_null
+      - name: net_notional_gbp
+        description: Net signed notional (positive = net long, negative = net short)
+        tests:
+          - not_null
+
+  - name: mart_reinsurance_exposure
+    description: >
+      Monthly reinsurance book exposure aggregation — provides long/short positioning,
+      directional bias, and gross vs net exposure metrics used by risk operations teams.
+    columns:
+      - name: exposure_month
+        description: Month of exposure (date_trunc to month)
+        tests:
+          - not_null
+      - name: book
+        description: Trading book identifier (REINS_* books only)
+        tests:
+          - not_null
+      - name: asset_class
+        description: Asset class of securities held in this book
+        tests:
+          - not_null
+      - name: net_exposure_gbp
+        description: Net GBP exposure (sum of signed notional)
+        tests:
+          - not_null
+      - name: gross_exposure_gbp
+        description: Gross GBP exposure (sum of absolute notional)
+        tests:
+          - not_null
